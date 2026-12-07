@@ -1,0 +1,17 @@
+<a routerLink="/vols">← Retour à la liste</a>
+
+@if (vol(); as v) {
+  <h2>Vol {{ v.numero }}</h2>
+  <p>{{ v.depart }} → {{ v.arrivee }}</p>
+  <p>Départ le {{ v.date | date: 'dd/MM/yyyy' }} à {{ v.date | date: 'HH:mm' }}</p>
+  <p>Prix : {{ v.prix | currency: 'EUR' }}</p>
+  <p>Statut : {{ v.statut }}</p>
+  @if (v.statut !== 'ANNULE') {
+  <app-reservation [vol]="v" />
+} @else {
+  <p>Ce vol est annulé : la réservation est impossible.</p>
+}
+} @else {
+  <p>Chargement du vol…</p>
+}
+

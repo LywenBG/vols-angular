@@ -1,0 +1,8 @@
+[
+  { "id": 1, "numero": "AF7700", "depart": "Nice", "arrivee": "Paris", "date": "2027-01-15T07:10:00", "prix": 89, "statut": "A_L_HEURE" },
+  { "id": 2, "numero": "AF1234", "depart": "Paris", "arrivee": "New York", "date": "2027-01-16T10:30:00", "prix": 540, "statut": "RETARDE" },
+  { "id": 3, "numero": "AF276", "depart": "Paris", "arrivee": "Tokyo", "date": "2027-01-17T23:55:00", "prix": 890, "statut": "A_L_HEURE" },
+  { "id": 4, "numero": "AF7711", "depart": "Paris", "arrivee": "Nice", "date": "2027-01-18T18:40:00", "prix": 95, "statut": "ANNULE" },
+  { "id": 5, "numero": "AF1680", "depart": "Nice", "arrivee": "Amsterdam", "date": "2027-01-19T12:15:00", "prix": 160, "statut": "A_L_HEURE" },
+  { "id": 6, "numero": "AF1888", "depart": "Paris", "arrivee": "Bucarest", "date": "2027-01-20T09:05:00", "prix": 210, "statut": "A_L_HEURE" }
+]

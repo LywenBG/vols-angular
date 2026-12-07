@@ -1,0 +1,24 @@
+<h3>Réserver</h3>
+
+<form [formGroup]="form" (ngSubmit)="reserver()">
+  <label>Nom <input formControlName="nom" /></label>
+  @if (form.controls.nom.invalid && form.controls.nom.touched) {
+    <small>Le nom est obligatoire.</small>
+  }
+
+  <label>Email <input type="email" formControlName="email" /></label>
+  @if (form.controls.email.invalid && form.controls.email.touched) {
+    <small>Email invalide.</small>
+  }
+
+  <label>Passagers <input type="number" formControlName="passagers" /></label>
+  @if (form.controls.passagers.invalid && form.controls.passagers.touched) {
+    <small>Entre 1 et 9 passagers.</small>
+  }
+
+  <button type="submit">Réserver</button>
+</form>
+
+@if (confirmation()) {
+  <p>{{ confirmation() }}</p>
+}

@@ -1,0 +1,12 @@
+<h2>Vols disponibles</h2>
+
+<input #recherche placeholder="Filtrer par ville" (input)="filtre.set(recherche.value)" />
+<p>{{ volsFiltres().length }} vol(s)</p>
+
+<ul>
+  @for (vol of volsFiltres(); track vol.id) {
+    <app-vol-card [vol]="vol" />
+  } @empty {
+    <li>Aucun vol ne correspond.</li>
+  }
+</ul>
