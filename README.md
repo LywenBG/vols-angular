@@ -1,59 +1,70 @@
-# VolsApp
+# Vols Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.32.
+Mini-application de recherche et de réservation de vols, réalisée en **Angular 21** pour apprendre le framework.
 
-## Development server
+## Fonctionnalités
 
-To start a local development server, run:
+- **Liste des vols** filtrable par ville de départ ou d'arrivée, mise à jour à chaque frappe
+- **Page de détail** pour chaque vol, accessible par son URL (`/vols/:id`)
+- **Formulaire de réservation** avec validation (nom, email, nombre de passagers) et calcul du total
+- Réservation impossible sur un vol annulé
+- Dates et prix affichés au format français
+
+## Notions Angular utilisées
+
+| Notion | Où |
+| --- | --- |
+| Composants standalone | Tous les composants |
+| Signals, `computed()`, `toSignal()` | Liste filtrée, chargement des vols |
+| `input()` (communication parent → enfant) | `VolCard`, `Reservation` |
+| Service injectable + `HttpClient` | `VolService` |
+| Routing avec paramètre | `app.routes.ts`, `VolDetail` |
+| Reactive forms + validateurs | `Reservation` |
+| Contrôle de flux `@if` / `@for` | Templates |
+| Pipes `date` et `currency` | `VolCard`, `VolDetail` |
+
+## Structure
+
+```
+src/app/
+├── models/
+│   └── vol.model.ts          # Interface Vol
+├── services/
+│   └── vol.service.ts        # Accès aux données
+├── pages/                    # Composants affichés par le router
+│   ├── vol-list/             # /vols
+│   └── vol-detail/           # /vols/:id
+├── components/               # Composants réutilisables
+│   ├── vol-card/
+│   └── reservation/
+├── app.routes.ts
+└── app.config.ts
+public/
+└── vols.json                 # Données de démonstration
+```
+
+Les **pages** récupèrent les données via le service. Les **composants** de `components/` les reçoivent par `input()`, ce qui les rend réutilisables et simples à tester.
+
+## Lancer le projet
+
+Prérequis : Node.js 22 ou plus et Angular CLI.
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Puis ouvrir http://localhost:4200.
 
-## Code scaffolding
+> Si `npm install` échoue avec l'erreur `Cannot read properties of null (reading 'edgesOut')`, utiliser `npm install --legacy-peer-deps`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Améliorations possibles
 
-```bash
-ng generate component component-name
-```
+- Brancher une API Spring Boot à la place du fichier JSON
+- Gérer les erreurs HTTP et le cas d'un vol introuvable
+- Ajouter des tests unitaires sur les composants et le service
+- Charger les pages en lazy loading
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Auteur
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Martin Baras, étudiant en Master 2 MIAGE à l'Université Côte d'Azur.
