@@ -7,7 +7,7 @@
   <p>Prix : {{ v.prix | currency: 'EUR' }}</p>
   <p>Statut : {{ v.statut }}</p>
   @if (v.statut !== 'ANNULE') {
-  <app-reservation [vol]="v" />
+  <app-reservation [vol]="v" (reservee)="onReservee($event)" />
 } @else {
   <p>Ce vol est annulé : la réservation est impossible.</p>
 }

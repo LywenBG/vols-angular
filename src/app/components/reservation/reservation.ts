@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Vol } from '../../models/vol.model';
 
@@ -10,6 +10,7 @@ import { Vol } from '../../models/vol.model';
 })
 export class Reservation {
   vol = input.required<Vol>();
+  reservee = output<number>();
   private fb = inject(FormBuilder);
 
   form = this.fb.nonNullable.group({
@@ -28,6 +29,7 @@ export class Reservation {
     const { nom, passagers } = this.form.getRawValue();
     const total = passagers * this.vol().prix;
     this.confirmation.set(`Merci ${nom} : ${passagers} place(s) réservée(s) pour ${total} €.`);
+    this.reservee.emit(passagers);
     this.form.reset();
   }
 }
